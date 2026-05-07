@@ -1,0 +1,122 @@
+<html>
+<head>
+    <fieldset>
+        <legend>My Website</legend>
+    <title>Navigation Bar</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif, sans-serif; margin: 15; padding: 10; }
+        .navbar { background-color: #e4e9eb; padding: 10px; text-align: left; }
+        .navbar a { color: rgb(11, 8, 8); text-decoration: none; padding: 15px 20px; display: inline-block; }
+        .navbar a:hover { background-color: #c9e3e3; }
+        .category { margin-bottom: 25px; }
+        .tool { padding: 15px; border: 2px solid #ccc; margin-top: 10px; }
+        .rating { color: rgba(50, 25, 237, 0.653); }
+        .container { max-width: 800px; margin: auto; }
+        h1 { color: #333; }
+        .section { margin-bottom: 20px; }
+        .tutorial-links a { display: block; margin: 5px 0; color: blue; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="#home">Home</a>
+        <p><label for="home">home</label>
+            <select>
+                id="home"<required>
+                    <option value="home">home</option>
+                    </select>
+
+        <a href="#about">About</a>
+        <p><label for="about">about</label>
+            <select>
+                id="about"<required>
+                    <option value="about">about</option>
+                    </select>
+        <a href="#services">Services</a>
+        <p><label for="services">home</label>
+            <select>
+                id="services"<required>
+                    <option value="services">services</option>
+                    </select>
+        <a href="#rating">Rating</a>
+        <p><label for="rating">rating</label>
+            <select>
+                id="rating"<required>
+                    <option value="rating">rating</option>
+                    </select>
+    </div>
+
+    <div id="home" style="padding: 45px; text-align: left">Home page</div>
+    <div id="about" style="padding: 50px;">About VS Code</div>
+    <div id="services" style="padding: 50px;">Our Services</div>
+    <div id="rating" style="padding: 50px;">Rating</div>
+
+    <h1>Developer Tools Directory</h1>
+    <input type="text" id="search" placeholder="Search for a tool vs code" onkeyup="filterTools()">
+    <div class="category">
+        <h2>IDEs</h2>
+        <div class="tool">VS Code</div>
+    </div>
+    <div class="category">
+        <h2>Frameworks</h2>
+        <div class="tool">node.js</div>
+    </div>
+
+    <div class="container">
+        <h1>Visual Studio Code (VS Code)</h1>
+        <p><strong>Description:</strong> Visual Studio Code (VS Code) is a free lightweight, and powerful source code editor developed by Microsoft. which supports multiple programming languages, extensions, debugging, and version control.</p>
+        <div class="section">
+            <h2>Installation</h2>
+            <h3>How to install VS Code</h3>
+            <p>Visit VS Code official website</p>
+            <p>Download and install VS Code from the official website:</p>
+            <a href="https://code.visualstudio.com/" target="_blank">Download VS Code</a>
+        </div>
+        <div class="section">
+            <h2>Getting Started</h2>
+            <p>To open VS Code, install it and run the following command in your terminal:</p>
+        </div>
+        <div class="section">
+            <h2>Key Features</h2>
+            <ul>
+                <li>Lightweight and fast</li>
+                <li>Built-in Git support</li>
+                <li>Extensive extensions marketplace</li>
+                <li>IntelliSense for smart code completion</li>
+                <li>Integrated terminal</li>
+            </ul>
+        </div>
+    </div>
+
+    <h1>Rating and Review</h1>
+    <div class="category">
+        <h2>IDEs</h2>
+        <div class="tool">VS Code <span class="rating">★★★★★</span></div>
+    </div>
+    <div class="category">
+        <h2>Frameworks</h2>
+        <div class="tool">node.js <span class="rating">★★★★★</span></div>
+    </div>
+
+    <section class="reviews">
+        <h2>Customer Reviews</h2>
+        <div class="rating">
+            <span class="star" data-value="5">&#9733;</span>
+            <span class="star" data-value="4">&#9733;</span>
+            <span class="star" data-value="3">&#9733;</span>
+            <span class="star" data-value="2">&#9733;</span>
+            <span class="star" data-value="1">&#9733;</span>
+        </div>
+    </section>
+
+    <script>
+        function filterTools() {
+            let query = document.getElementById('search').value.toLowerCase();
+            let tools = document.querySelectorAll('.tool');
+            tools.forEach(tool => {
+                tool.style.display = tool.innerText.toLowerCase().includes(query) ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

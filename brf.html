@@ -1,0 +1,198 @@
+<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Bank Account Registration Form</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins','new time romanes';
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      display: flex;
+      width: 900px;
+      height: 600px;
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    /* Left Photo Section */
+    .photo-section {
+      flex: 1;
+      background: url('https://source.unsplash.com/collection/190727/900x600') no-repeat center center/cover;
+      position: relative;
+      animation: slideIn 1s ease-in-out forwards;
+    }
+    .photo-section::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+    }
+    .photo-section .overlay-text {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: #fff;
+      font-size: 36px;
+      font-weight: 600;
+      z-index: 1;
+    }
+    /* Right Form Section */
+    .form-section {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+    .form-section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 26px;
+    }
+    /* Floating Label Input Styles */
+    .form-group {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ccc;
+      border-radius: 25px;
+      outline: none;
+      transition: border-color 0.3s;
+      font-size: 16px;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: #764ba2;
+    }
+    .form-group label {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      transform: translateY(-50%);
+      background: #fff;
+      padding: 0 5px;
+      color: #aaa;
+      font-size: 14px;
+      pointer-events: none;
+      transition: top 0.3s, font-size 0.3s, color 0.3s;
+    }
+    .form-group input:focus + label,
+    .form-group input:not(:placeholder-shown) + label,
+    .form-group select:focus + label,
+    .form-group select:not([value=""]) + label {
+      top: -10px;
+      font-size: 12px;
+      color: #764ba2;
+    }
+    /* Button Styles */
+    .btn-container {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .btn {
+      background: #764ba2;
+      color: #fff;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #667eea;
+    }
+    /* Animations */
+    @keyframes slideIn {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        width: 90%;
+        height: auto;
+      }
+      .photo-section, .form-section {
+        flex: none;
+        width: 100%;
+      }
+      .photo-section {
+        height: 300px;
+      }
+      .form-section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left Photo Section -->
+    <div class="photo-section">
+      <div class="overlay-text">Welcome!</div>
+    </div>
+    <!-- Right Form Section -->
+    <div class="form-section">
+      <h2>Bank Registration</h2>
+      <form>
+        <div class="form-group">
+          <input type="text" id="name" required placeholder=" " />
+          <label for="name">Full Name</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="email" required placeholder=" " />
+          <label for="email">Email Address</label>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="phone" required placeholder=" " />
+          <label for="phone">Phone Number</label>
+        </div>
+        <div class="form-group">
+          <input type="date" id="dob" required placeholder=" " />
+          <label for="dob">Date of Birth</label>
+        </div>
+        <div class="form-group">
+          <input type="file" id="profile" accept="image/*" placeholder=" " />
+          <label for="profile">Upload Photo</label>
+        </div>
+        <div class="form-group">
+          <select id="account-type" required>
+            <option value="" disabled selected hidden></option>
+            <option value="savings">Savings Account</option>
+            <option value="current">Current Account</option>
+            <option value="fixed">Fixed Deposit</option>
+            <option value="joint">Joint Account</option>
+          </select>
+          <label for="account-type">Account Type</label>
+        </div>
+        <div class="btn-container">
+          <button type="submit" class="btn">Register Now</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
